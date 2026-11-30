@@ -86,7 +86,7 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
     // Stagger siblings inside grids
-    document.querySelectorAll('.services, .process, .faq, .highlights').forEach(function (group) {
+    document.querySelectorAll('.services, .pricing, .process, .faq, .highlights').forEach(function (group) {
       Array.prototype.forEach.call(group.children, function (child, i) {
         child.style.transitionDelay = (i * 70) + 'ms';
       });
