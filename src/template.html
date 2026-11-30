@@ -385,7 +385,7 @@
             <ul class="contact__links">
               <li>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-                <a href="mailto:averdemtech@gmail.com" id="contactEmail">averdemtech@gmail.com</a>
+                <a id="contactEmail" data-u="{{emailUser}}" data-d="{{emailDomain}}">{{emailUser}} [at] {{emailDomain}}</a>
               </li>
             </ul>
           </div>
@@ -446,6 +446,6 @@
   </footer>
 
   {{jsonld}}
-  <script src="{{base}}script.js" defer></script>
+  <script src="{{scriptSrc}}" defer></script>
 </body>
 </html>

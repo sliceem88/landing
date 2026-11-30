@@ -1,7 +1,9 @@
 (function () {
   'use strict';
 
-  var CONTACT_EMAIL = 'averdemtech@gmail.com';
+  // The address is split in the HTML so spam bots scanning the source don't find it
+  var emailLink = document.getElementById('contactEmail');
+  var CONTACT_EMAIL = emailLink.getAttribute('data-u') + '@' + emailLink.getAttribute('data-d');
   var root = document.documentElement;
 
   function store(key, value) {
@@ -115,8 +117,8 @@
   });
 
   /* ---------------- Contact form ---------------- */
-  document.getElementById('contactEmail').href = 'mailto:' + CONTACT_EMAIL;
-  document.getElementById('contactEmail').textContent = CONTACT_EMAIL;
+  emailLink.href = 'mailto:' + CONTACT_EMAIL;
+  emailLink.textContent = CONTACT_EMAIL;
 
   var form = document.getElementById('contactForm');
   function t(key) { return form.getAttribute('data-' + key) || ''; }
