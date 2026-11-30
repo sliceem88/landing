@@ -18,11 +18,12 @@ npx serve .        # or: python3 -m http.server
 | `src/i18n.js` | All page text in English, Russian and Latvian |
 | `scripts/build.js` | Generates the static pages, `sitemap.xml` and `robots.txt` (Node, zero dependencies) |
 | `index.html` (Latvian, default), `en/index.html`, `ru/index.html` | Generated pages. Don't edit these directly |
-| `styles.css`, `script.js` | Styles and behaviour shared by all pages |
+| `src/styles.css` | All styles. The build inlines them into each page, so the first render waits for no CSS request |
+| `script.js` | Behaviour shared by all pages |
 | `favicon.svg`, `apple-touch-icon.png`, `og-image.png` | Icons and social preview image |
-| `fonts/` | Self-hosted Inter and JetBrains Mono (SIL Open Font License), so pages make no requests to Google |
-| `_redirects` | Sends `/lv/` to `/`, since Latvian lives at the site root |
-| `_headers` | Long browser caching for fonts and images |
+| `fonts/` | Self-hosted Inter and JetBrains Mono (SIL Open Font License). `inter-latin-ext` is cut down to Latin Extended-A (Latvian letters) |
+| `_redirects` | 301s: `/lv/` → `/` (Latvian lives at the root), `/en` → `/en/`, `…/index.html` → folder URL |
+| `_headers` | HSTS and other security headers; long caching for fonts, images and `script.js` (loaded as `script.js?v=<hash>`) |
 
 After changing text or markup, regenerate:
 
@@ -38,7 +39,8 @@ and JSON-LD (`ProfessionalService` with priced services, `WebSite`, `WebPage`, `
 
 ## Before going live
 
-1. Set `SITE_URL`, `BRAND` and `EMAIL` at the top of `scripts/build.js`, and `CONTACT_EMAIL` in `script.js`, then rebuild.
+1. Set `SITE_URL`, `BRAND` and `EMAIL` at the top of `scripts/build.js`, then rebuild. The email is written into the page split in two
+   (`data-u` / `data-d`) and joined by `script.js`, so spam bots reading the source don't find it.
 2. Replace the placeholder brand "AVerDem.Tech" in `src/i18n.js`, `src/template.html` and `og-image.png`.
 3. Keep the hero numbers (20+ projects, 24h reply time) up to date.
 4. Submit `https://your-domain/sitemap.xml` in Google Search Console (and Bing Webmaster Tools).

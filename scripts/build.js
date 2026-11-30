@@ -22,8 +22,22 @@ const DEFAULT_LANG = 'lv';
 /* ------------------------------------------------------- */
 
 const ROOT = path.join(__dirname, '..');
+const crypto = require('crypto');
+// script.js is cached for a year, so its URL carries a content hash that changes with every edit
+const SCRIPT_VERSION = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'script.js'))).digest('hex').slice(0, 10);
+const [EMAIL_USER, EMAIL_DOMAIN] = EMAIL.split('@');
 const I18N = require(path.join(ROOT, 'src/i18n.js'));
 const template = fs.readFileSync(path.join(ROOT, 'src/template.html'), 'utf8');
+
+// All CSS is inlined into each page, so the first render waits for no extra request.
+// Light minification: drop comments and collapse whitespace. Font URLs become root-absolute.
+const css = fs.readFileSync(path.join(ROOT, 'src/styles.css'), 'utf8')
+  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/\s+/g, ' ')
+  .replace(/\s*([{};,>])\s*/g, '$1')
+  .replace(/;}/g, '}')
+  .replace(/url\(fonts\//g, 'url(/fonts/')
+  .trim();
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const AREA_SERVED = [
@@ -42,7 +56,7 @@ function build(lang) {
     if (v === undefined) throw new Error(`Missing translation key "${key}"`);
     return v;
   };
-  const base = lang === DEFAULT_LANG ? '' : '../';
+  const base = '/'; // root-absolute paths: same on every page, never an empty href
 
   let html = template;
 
@@ -113,7 +127,6 @@ ${ogAlt}
       logo: `${SITE_URL}/apple-touch-icon.png`,
       image: `${SITE_URL}/og-image.png`,
       description: plain(desc),
-      email: EMAIL,
       priceRange: '€€',
       // Only the country is stated; add a street address here if the business gets one
       address: { '@type': 'PostalAddress', addressCountry: 'LV' },
@@ -168,11 +181,15 @@ ${ogAlt}
   html = html
     .replace('{{seo}}', seo)
     .replace('{{fontPreload}}', fontPreload)
+    .replace('{{styles}}', () => `  <style>${css}</style>`)
     .replace('{{jsonld}}', jsonldTag)
     .replace('{{langLinks}}', langLinks)
     .replace(/\{\{lang\}\}/g, lang)
     .replace(/\{\{LANG\}\}/g, lang.toUpperCase())
     .replace(/\{\{base\}\}/g, base)
+    .replace('{{scriptSrc}}', `/script.js?v=${SCRIPT_VERSION}`)
+    .replace(/\{\{emailUser\}\}/g, EMAIL_USER)
+    .replace(/\{\{emailDomain\}\}/g, EMAIL_DOMAIN)
     .replace(/\{\{home\}\}/g, '#top');
 
   // Strip translation markers from the output
