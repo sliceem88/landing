@@ -1,0 +1,4 @@
+# Latvian is the default language and lives at the site root.
+/lv   /  301
+/lv/  /  301
+/lv/* /  301
