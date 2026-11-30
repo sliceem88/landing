@@ -60,7 +60,7 @@
   var header = document.getElementById('header');
   function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 8); }
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  requestAnimationFrame(onScroll); // read scroll position after first layout, not during it
 
   /* ---------------- Active nav link ---------------- */
   var links = document.querySelectorAll('.nav__link');
@@ -178,7 +178,8 @@
       track.querySelectorAll('.marquee__group[aria-hidden]').forEach(function (g) { g.remove(); });
       var groupW = group.getBoundingClientRect().width;
       if (!groupW) return;
-      var needed = Math.ceil(track.parentElement.clientWidth / groupW) + 1;
+      // The track scrolls by one group width, so the copies only need to cover the visible strip
+      var needed = Math.ceil(track.parentElement.clientWidth / groupW);
       for (var i = 0; i < needed; i++) {
         var clone = group.cloneNode(true);
         clone.setAttribute('aria-hidden', 'true');
@@ -189,8 +190,8 @@
     };
     var resizeTimer;
     window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(fillMarquee, 150); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fillMarquee); else fillMarquee();
-    fillMarquee();
+    // Measure once fonts are in, so the group width is final and startup layout isn't forced
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fillMarquee); else requestAnimationFrame(fillMarquee);
   }
 
   /* ---------------- Footer year ---------------- */

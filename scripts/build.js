@@ -25,6 +25,16 @@ const ROOT = path.join(__dirname, '..');
 const I18N = require(path.join(ROOT, 'src/i18n.js'));
 const template = fs.readFileSync(path.join(ROOT, 'src/template.html'), 'utf8');
 
+// All CSS is inlined into each page, so the first render waits for no extra request.
+// Light minification: drop comments and collapse whitespace. Font URLs become root-absolute.
+const css = fs.readFileSync(path.join(ROOT, 'src/styles.css'), 'utf8')
+  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/\s+/g, ' ')
+  .replace(/\s*([{};,>])\s*/g, '$1')
+  .replace(/;}/g, '}')
+  .replace(/url\(fonts\//g, 'url(/fonts/')
+  .trim();
+
 const ORG_ID = `${SITE_URL}/#organization`;
 const AREA_SERVED = [
   { '@type': 'City', name: 'Riga' },
@@ -168,6 +178,7 @@ ${ogAlt}
   html = html
     .replace('{{seo}}', seo)
     .replace('{{fontPreload}}', fontPreload)
+    .replace('{{styles}}', () => `  <style>${css}</style>`)
     .replace('{{jsonld}}', jsonldTag)
     .replace('{{langLinks}}', langLinks)
     .replace(/\{\{lang\}\}/g, lang)

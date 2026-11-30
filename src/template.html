@@ -7,7 +7,7 @@
   <link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{base}}apple-touch-icon.png">
 {{fontPreload}}
-  <link rel="stylesheet" href="{{base}}styles.css">
+{{styles}}
   <script>
     // Apply saved theme before paint to avoid a flash
     try {
@@ -40,9 +40,9 @@
 
       <div class="header__actions">
         <div class="lang" id="lang">
-          <button class="lang__btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" data-i18n-aria="aria.lang" aria-label="Language">
+          <button class="lang__btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-            <span>{{LANG}}</span>
+            <span>{{LANG}}</span><span class="sr-only" data-i18n="aria.lang">Change language</span>
           </button>
           <ul class="lang__menu" id="langMenu">
 {{langLinks}}
@@ -84,11 +84,11 @@
         </div>
 
         <div class="hero__visual reveal">
-          <figure class="chart-card" role="img" data-i18n-aria="aria.chart" aria-label="Business growth">
-            <figcaption class="chart-card__head">
+          <div class="chart-card" role="img" data-i18n-aria="aria.chart" aria-label="Business growth">
+            <div class="chart-card__head">
               <span class="chart-card__title" data-i18n="chart.title">Your business with us</span>
               <span class="chart-card__legend"><i></i><span data-i18n="chart.legend">Customers</span></span>
-            </figcaption>
+            </div>
             <svg class="chart" viewBox="0 0 400 210" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
@@ -112,7 +112,7 @@
             <div class="chart-card__axis" aria-hidden="true">
               <span data-i18n="chart.l1">Start</span><span data-i18n="chart.l2">3 months</span><span data-i18n="chart.l3">6 months</span><span data-i18n="chart.l4">1 year</span>
             </div>
-          </figure>
+          </div>
           <div class="float-chip float-chip--1" aria-hidden="true">
             <span class="chip-icon">↗</span> <span data-i18n="chart.chip1">More customers</span>
           </div>

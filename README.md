@@ -18,9 +18,10 @@ npx serve .        # or: python3 -m http.server
 | `src/i18n.js` | All page text in English, Russian and Latvian |
 | `scripts/build.js` | Generates the static pages, `sitemap.xml` and `robots.txt` (Node, zero dependencies) |
 | `index.html` (Latvian, default), `en/index.html`, `ru/index.html` | Generated pages. Don't edit these directly |
-| `styles.css`, `script.js` | Styles and behaviour shared by all pages |
+| `src/styles.css` | All styles. The build inlines them into each page, so the first render waits for no CSS request |
+| `script.js` | Behaviour shared by all pages |
 | `favicon.svg`, `apple-touch-icon.png`, `og-image.png` | Icons and social preview image |
-| `fonts/` | Self-hosted Inter and JetBrains Mono (SIL Open Font License), so pages make no requests to Google |
+| `fonts/` | Self-hosted Inter and JetBrains Mono (SIL Open Font License). `inter-latin-ext` is cut down to Latin Extended-A (Latvian letters) |
 | `_redirects` | Sends `/lv/` to `/`, since Latvian lives at the site root |
 | `_headers` | Long browser caching for fonts and images |
 
