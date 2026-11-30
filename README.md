@@ -20,6 +20,9 @@ npx serve .        # or: python3 -m http.server
 | `index.html` (Latvian, default), `en/index.html`, `ru/index.html` | Generated pages. Don't edit these directly |
 | `styles.css`, `script.js` | Styles and behaviour shared by all pages |
 | `favicon.svg`, `apple-touch-icon.png`, `og-image.png` | Icons and social preview image |
+| `fonts/` | Self-hosted Inter and JetBrains Mono (SIL Open Font License), so pages make no requests to Google |
+| `_redirects` | Sends `/lv/` to `/`, since Latvian lives at the site root |
+| `_headers` | Long browser caching for fonts and images |
 
 After changing text or markup, regenerate:
 
@@ -31,7 +34,7 @@ node scripts/build.js
 
 Search engines index one language per URL. Each language therefore has its own fully translated static page
 (`/` Latvian, `/en/`, `/ru/`) with its own title, description, canonical link, `hreflang` alternates, Open Graph tags
-and JSON-LD (`ProfessionalService` + `FAQPage`). The language switcher is a set of normal links.
+and JSON-LD (`ProfessionalService` with priced services, `WebSite`, `WebPage`, `FAQPage`). The language switcher is a set of normal links.
 
 ## Before going live
 

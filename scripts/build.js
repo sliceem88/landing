@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Generates one static, fully translated HTML page per language:
- *   /index.html (en), /ru/index.html, /lv/index.html
+ *   /index.html (lv, default), /en/index.html, /ru/index.html
+ * (/lv/ redirects to / via _redirects)
  * Each page has its own <title>, meta description, canonical, hreflang links,
  * Open Graph tags and JSON-LD, so search engines can index every language.
  *
@@ -23,6 +24,12 @@ const DEFAULT_LANG = 'lv';
 const ROOT = path.join(__dirname, '..');
 const I18N = require(path.join(ROOT, 'src/i18n.js'));
 const template = fs.readFileSync(path.join(ROOT, 'src/template.html'), 'utf8');
+
+const ORG_ID = `${SITE_URL}/#organization`;
+const AREA_SERVED = [
+  { '@type': 'City', name: 'Riga' },
+  { '@type': 'Country', name: 'Latvia' },
+];
 
 const dir = (lang) => (lang === DEFAULT_LANG ? '' : lang + '/');
 const url = (lang) => `${SITE_URL}/${dir(lang)}`;
@@ -81,10 +88,18 @@ ${ogAlt}
   // 4. Structured data: the business, its services, and the FAQ
   // Starting prices in EUR (shown in the pricing section)
   const MIN_PRICE = { s1: 350, s2: 1000, s3: 1500 };
+  // s4 (support) is priced by agreement, so it has no price.
   const services = ['s1', 's2', 's3', 's4', 's5', 's6'].map((k) => ({
     '@type': 'Offer',
-    itemOffered: { '@type': 'Service', name: plain(t(k + '.title')), description: plain(t(k + '.text')) },
+    itemOffered: {
+      '@type': 'Service',
+      name: plain(t(k + '.title')),
+      description: plain(t(k + '.text')),
+      provider: { '@id': ORG_ID },
+      areaServed: AREA_SERVED,
+    },
     ...(MIN_PRICE[k] && {
+      priceCurrency: 'EUR',
       priceSpecification: { '@type': 'PriceSpecification', minPrice: MIN_PRICE[k], priceCurrency: 'EUR' },
     }),
   }));
@@ -92,21 +107,45 @@ ${ogAlt}
     {
       '@context': 'https://schema.org',
       '@type': 'ProfessionalService',
-      '@id': `${SITE_URL}/#organization`,
+      '@id': ORG_ID,
       name: BRAND,
-      url: url(lang),
+      url: `${SITE_URL}/`,
       logo: `${SITE_URL}/apple-touch-icon.png`,
       image: `${SITE_URL}/og-image.png`,
       description: plain(desc),
       email: EMAIL,
-      areaServed: ['LV', 'EU'],
+      priceRange: '€€',
+      // Only the country is stated; add a street address here if the business gets one
+      address: { '@type': 'PostalAddress', addressCountry: 'LV' },
+      areaServed: AREA_SERVED,
       availableLanguage: ['English', 'Russian', 'Latvian'],
       knowsAbout: ['Web development', 'Next.js', 'AdonisJS', 'PostgreSQL', 'Business process automation', 'Web performance optimization'],
       hasOfferCatalog: { '@type': 'OfferCatalog', name: plain(t('jsonld.service')), itemListElement: services },
     },
     {
       '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: BRAND,
+      inLanguage: LANGS,
+      publisher: { '@id': ORG_ID },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${url(lang)}#webpage`,
+      url: url(lang),
+      name: title,
+      description: desc,
+      inLanguage: lang,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': ORG_ID },
+    },
+    {
+      '@context': 'https://schema.org',
       '@type': 'FAQPage',
+      '@id': `${url(lang)}#faq`,
       inLanguage: lang,
       mainEntity: ['f1', 'f2', 'f3', 'f4'].map((k) => ({
         '@type': 'Question',
@@ -122,8 +161,13 @@ ${ogAlt}
     `            <li><a href="${base}${dir(l)}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="page"' : ''} data-lang="${l}">${I18N[l]['lang.name']} <span>${l.toUpperCase()}</span></a></li>`
   ).join('\n');
 
+  // 6. Preload the font files the first screen needs (Latvian letters, Cyrillic)
+  const fontPreload = ['inter-latin', ...(lang === 'lv' ? ['inter-latin-ext'] : []), ...(lang === 'ru' ? ['inter-cyrillic'] : [])]
+    .map((f) => `  <link rel="preload" href="${base}fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n');
+
   html = html
     .replace('{{seo}}', seo)
+    .replace('{{fontPreload}}', fontPreload)
     .replace('{{jsonld}}', jsonldTag)
     .replace('{{langLinks}}', langLinks)
     .replace(/\{\{lang\}\}/g, lang)

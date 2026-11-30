@@ -5,8 +5,8 @@
 (function (root) {
   var I18N = {
     lv: {
-      'meta.title': 'AVerDem.Tech — mājaslapas, interneta veikali un automatizācija jūsu biznesam',
-      'meta.description': 'AVerDem.Tech ir tīmekļa izstrādes ģimenes uzņēmums. Mājaslapas no 350 €, procesu automatizācija no 1000 €, interneta veikali no 1500 €. Esošo projektu uzturēšana un uzlabošana.',
+      'meta.title': 'Mājaslapas izstrāde Rīgā un visā Latvijā | AVerDem.Tech',
+      'meta.description': 'Mājaslapas izstrāde no 350 €, interneta veikala izstrāde no 1500 €, procesu automatizācija no 1000 €. Web izstrāde Rīgā. Pirmā saruna bez maksas.',
       'skip': 'Pāriet uz saturu',
       'aria.theme': 'Pārslēgt krāsu tēmu',
       'aria.menu': 'Atvērt izvēlni',
@@ -151,8 +151,8 @@
     },
 
     en: {
-      'meta.title': 'AVerDem.Tech — websites, online stores and automation for your business',
-      'meta.description': 'AVerDem.Tech is a family-run web development company. Websites from €350, process automation from €1000, online stores from €1500. Support and improvement of existing projects.',
+      'meta.title': 'Web Development in Riga, Latvia | AVerDem.Tech',
+      'meta.description': 'Websites from €350, online stores from €1500, business process automation from €1000. A family-run web development company in Riga. The first call is free.',
       'skip': 'Skip to content',
       'aria.theme': 'Toggle color theme',
       'aria.menu': 'Open menu',
@@ -297,8 +297,8 @@
     },
 
     ru: {
-      'meta.title': 'AVerDem.Tech — сайты, интернет-магазины и автоматизация для вашего бизнеса',
-      'meta.description': 'AVerDem.Tech — семейная компания по веб-разработке. Сайты от 350 €, автоматизация процессов от 1000 €, интернет-магазины от 1500 €. Поддержка и улучшение существующих проектов.',
+      'meta.title': 'Создание сайтов в Риге и Латвии | AVerDem.Tech',
+      'meta.description': 'Создание сайтов от 350 €, интернет-магазины от 1500 €, автоматизация бизнес-процессов от 1000 €. Семейная веб-студия в Риге. Первая консультация бесплатно.',
       'skip': 'Перейти к содержанию',
       'aria.theme': 'Переключить тему',
       'aria.menu': 'Открыть меню',
