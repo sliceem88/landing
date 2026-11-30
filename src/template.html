@@ -24,14 +24,15 @@
   <!-- ============ Header ============ -->
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="{{home}}" class="logo" aria-label="AVerDemTech">
+      <a href="{{home}}" class="logo" aria-label="AVerDem.Tech">
         <span class="logo__mark" aria-hidden="true">&lt;/&gt;</span>
-        <span class="logo__text">AVerDemTech</span>
+        <span class="logo__text">AVerDem.Tech</span>
       </a>
 
       <nav class="nav" id="nav" data-i18n-aria="aria.nav" aria-label="Main">
         <ul class="nav__list">
           <li><a href="#services" class="nav__link" data-i18n="nav.services">Services</a></li>
+          <li><a href="#pricing" class="nav__link" data-i18n="nav.pricing">Prices</a></li>
           <li><a href="#process" class="nav__link" data-i18n="nav.process">Process</a></li>
           <li><a href="#about" class="nav__link" data-i18n="nav.about">About</a></li>
           <li><a href="#faq" class="nav__link" data-i18n="nav.faq">FAQ</a></li>
@@ -75,7 +76,7 @@
               <span data-i18n="hero.cta">Discuss your project</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a href="#services" class="btn btn--ghost btn--lg" data-i18n="hero.cta2">See services</a>
+            <a href="#pricing" class="btn btn--ghost btn--lg" data-i18n="hero.cta2">See prices</a>
           </div>
           <ul class="hero__stats reveal">
             <li><strong>6+</strong><span data-i18n="hero.stat1">years in web</span></li>
@@ -84,26 +85,41 @@
           </ul>
         </div>
 
-        <div class="hero__visual reveal" aria-hidden="true">
-          <div class="code-card">
-            <div class="code-card__bar">
-              <span></span><span></span><span></span>
-              <em>project.ts</em>
+        <div class="hero__visual reveal">
+          <figure class="chart-card" role="img" data-i18n-aria="aria.chart" aria-label="Business growth">
+            <figcaption class="chart-card__head">
+              <span class="chart-card__title" data-i18n="chart.title">Your business with us</span>
+              <span class="chart-card__legend"><i></i><span data-i18n="chart.legend">Customers</span></span>
+            </figcaption>
+            <svg class="chart" viewBox="0 0 400 210" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="var(--accent)" stop-opacity=".35"/>
+                  <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="chartLine" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="var(--accent)"/>
+                  <stop offset="1" stop-color="var(--accent-2)"/>
+                </linearGradient>
+              </defs>
+              <g class="chart__grid">
+                <line x1="0" y1="40" x2="400" y2="40"/><line x1="0" y1="90" x2="400" y2="90"/><line x1="0" y1="140" x2="400" y2="140"/><line x1="0" y1="190" x2="400" y2="190"/>
+              </g>
+              <path class="chart__area" d="M20 185 C60 182 80 176 110 170 S170 152 200 140 S260 112 290 94 S350 52 380 34 L380 200 L20 200 Z" fill="url(#chartFill)"/>
+              <path class="chart__line" d="M20 185 C60 182 80 176 110 170 S170 152 200 140 S260 112 290 94 S350 52 380 34" stroke="url(#chartLine)" pathLength="1"/>
+              <g class="chart__dots">
+                <circle cx="110" cy="170" r="5"/><circle cx="200" cy="140" r="5"/><circle cx="290" cy="94" r="5"/><circle cx="380" cy="34" r="7"/>
+              </g>
+            </svg>
+            <div class="chart-card__axis" aria-hidden="true">
+              <span data-i18n="chart.l1">Start</span><span data-i18n="chart.l2">3 months</span><span data-i18n="chart.l3">6 months</span><span data-i18n="chart.l4">1 year</span>
             </div>
-<pre class="code-card__body"><code><span class="k">const</span> project = <span class="k">await</span> averdemtech.<span class="f">start</span>({
-  goal: <span class="s">'grow the business'</span>,
-  stack: [<span class="s">'Next.js'</span>, <span class="s">'Adonis'</span>, <span class="s">'Postgres'</span>],
-  automate: <span class="b">true</span>,
-});
-
-project.<span class="f">ship</span>();   <span class="c">// ✓ fast, tested, documented</span>
-project.<span class="f">support</span>(); <span class="c">// ✓ long after launch</span></code></pre>
+          </figure>
+          <div class="float-chip float-chip--1" aria-hidden="true">
+            <span class="chip-icon">↗</span> <span data-i18n="chart.chip1">More customers</span>
           </div>
-          <div class="float-chip float-chip--1">
-            <span class="chip-icon">⚡</span> Lighthouse 98
-          </div>
-          <div class="float-chip float-chip--2">
-            <span class="chip-icon">⏱</span> <span data-i18n="hero.chip">−12h/week manual work</span>
+          <div class="float-chip float-chip--2" aria-hidden="true">
+            <span class="chip-icon">⏱</span> <span data-i18n="chart.chip2">Less routine</span>
           </div>
         </div>
       </div>
@@ -185,8 +201,54 @@ project.<span class="f">support</span>(); <span class="c">// ✓ long after laun
       </div>
     </section>
 
+    <!-- ============ Pricing ============ -->
+    <section class="section section--alt" id="pricing">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow" data-i18n="pricing.eyebrow">Prices</p>
+          <h2 class="section__title" data-i18n="pricing.title">Simple, transparent prices</h2>
+          <p class="section__lead" data-i18n="pricing.lead">Starting prices.</p>
+        </header>
+        <ul class="pricing">
+          <li class="price-card reveal">
+            
+            <h3 data-i18n="pr1.name">Plan</h3>
+            <p class="price-card__price" data-i18n="pr1.price">from €0</p>
+            <p class="price-card__desc" data-i18n="pr1.desc">Description</p>
+            <ul class="price-card__list" data-i18n="pr1.items"><li>Item</li></ul>
+            <a href="#contact" class="btn btn--ghost btn--block" data-i18n="pricing.cta">Get a quote</a>
+          </li>
+          <li class="price-card reveal">
+            
+            <h3 data-i18n="pr2.name">Plan</h3>
+            <p class="price-card__price" data-i18n="pr2.price">from €0</p>
+            <p class="price-card__desc" data-i18n="pr2.desc">Description</p>
+            <ul class="price-card__list" data-i18n="pr2.items"><li>Item</li></ul>
+            <a href="#contact" class="btn btn--ghost btn--block" data-i18n="pricing.cta">Get a quote</a>
+          </li>
+          <li class="price-card price-card--featured reveal">
+            <span class="price-card__badge" data-i18n="pricing.popular">Popular</span>
+            <h3 data-i18n="pr3.name">Plan</h3>
+            <p class="price-card__price" data-i18n="pr3.price">from €0</p>
+            <p class="price-card__desc" data-i18n="pr3.desc">Description</p>
+            <ul class="price-card__list" data-i18n="pr3.items"><li>Item</li></ul>
+            <a href="#contact" class="btn btn--primary btn--block" data-i18n="pricing.cta">Get a quote</a>
+          </li>
+          <li class="price-card reveal">
+            
+            <h3 data-i18n="pr4.name">Plan</h3>
+            <p class="price-card__price" data-i18n="pr4.price">from €0</p>
+            <p class="price-card__desc" data-i18n="pr4.desc">Description</p>
+            <ul class="price-card__list" data-i18n="pr4.items"><li>Item</li></ul>
+            <a href="#contact" class="btn btn--ghost btn--block" data-i18n="pricing.cta">Get a quote</a>
+          </li>
+        </ul>
+        <p class="pricing__note reveal" data-i18n="pricing.note">Note</p>
+      </div>
+    </section>
+
     <!-- ============ Process ============ -->
-    <section class="section section--alt" id="process">
+    <section class="section" id="process">
       <div class="container">
         <header class="section__head reveal">
           <p class="eyebrow" data-i18n="process.eyebrow">Process</p>
@@ -220,7 +282,7 @@ project.<span class="f">support</span>(); <span class="c">// ✓ long after laun
     </section>
 
     <!-- ============ About ============ -->
-    <section class="section" id="about">
+    <section class="section section--alt" id="about">
       <div class="container about">
         <div class="about__text reveal">
           <p class="eyebrow" data-i18n="about.eyebrow">About</p>
@@ -286,7 +348,7 @@ project.<span class="f">support</span>(); <span class="c">// ✓ long after laun
     </section>
 
     <!-- ============ FAQ ============ -->
-    <section class="section section--alt" id="faq">
+    <section class="section" id="faq">
       <div class="container container--narrow">
         <header class="section__head section__head--center reveal">
           <p class="eyebrow" data-i18n="faq.eyebrow">FAQ</p>
@@ -351,12 +413,12 @@ project.<span class="f">support</span>(); <span class="c">// ✓ long after laun
             <fieldset class="field">
               <legend data-i18n="form.need">What do you need?</legend>
               <div class="pills">
-                <label class="pill"><input type="radio" name="service" value="s3" checked><span data-i18n="pill.s3">New project</span></label>
-                <label class="pill"><input type="radio" name="service" value="s2"><span data-i18n="pill.s2">Automation</span></label>
-                <label class="pill"><input type="radio" name="service" value="s4"><span data-i18n="pill.s4">Support &amp; extend</span></label>
-                <label class="pill"><input type="radio" name="service" value="s5"><span data-i18n="pill.s5">Optimization</span></label>
-                <label class="pill"><input type="radio" name="service" value="s1"><span data-i18n="pill.s1">Local business</span></label>
-                <label class="pill"><input type="radio" name="service" value="s6"><span data-i18n="pill.s6">Revive a project</span></label>
+                <label class="pill"><input type="radio" name="service" value="s1" checked><span data-i18n="pill.s1">s1</span></label>
+                <label class="pill"><input type="radio" name="service" value="shop"><span data-i18n="pill.shop">shop</span></label>
+                <label class="pill"><input type="radio" name="service" value="s2"><span data-i18n="pill.s2">s2</span></label>
+                <label class="pill"><input type="radio" name="service" value="s4"><span data-i18n="pill.s4">s4</span></label>
+                <label class="pill"><input type="radio" name="service" value="s5"><span data-i18n="pill.s5">s5</span></label>
+                <label class="pill"><input type="radio" name="service" value="s6"><span data-i18n="pill.s6">s6</span></label>
               </div>
             </fieldset>
 
@@ -382,9 +444,9 @@ project.<span class="f">support</span>(); <span class="c">// ✓ long after laun
     <div class="container footer__inner">
       <a href="#top" class="logo">
         <span class="logo__mark" aria-hidden="true">&lt;/&gt;</span>
-        <span class="logo__text">AVerDemTech</span>
+        <span class="logo__text">AVerDem.Tech</span>
       </a>
-      <p>© <span id="year">2026</span> AVerDemTech. <span data-i18n="footer.built">Built with plain HTML, CSS &amp; JS.</span></p>
+      <p>© <span id="year">2026</span> AVerDem.Tech. <span data-i18n="footer.rights">All rights reserved.</span></p>
       <a href="#top" class="footer__top" data-i18n="footer.top">Back to top ↑</a>
     </div>
   </footer>

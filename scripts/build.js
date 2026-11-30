@@ -14,7 +14,7 @@ const path = require('path');
 
 /* ---- Site settings: change these before going live ---- */
 const SITE_URL = 'https://averdemtech.lv'; // no trailing slash
-const BRAND = 'AVerDemTech';
+const BRAND = 'AVerDem.Tech';
 const EMAIL = 'averdemtech@gmail.com';
 const LANGS = ['lv', 'en', 'ru'];
 const DEFAULT_LANG = 'lv';
@@ -79,9 +79,14 @@ ${ogAlt}
   <meta name="twitter:image" content="${SITE_URL}/og-image.png">`;
 
   // 4. Structured data: the business, its services, and the FAQ
+  // Starting prices in EUR (shown in the pricing section)
+  const MIN_PRICE = { s1: 350, s2: 1000, s3: 1500 };
   const services = ['s1', 's2', 's3', 's4', 's5', 's6'].map((k) => ({
     '@type': 'Offer',
     itemOffered: { '@type': 'Service', name: plain(t(k + '.title')), description: plain(t(k + '.text')) },
+    ...(MIN_PRICE[k] && {
+      priceSpecification: { '@type': 'PriceSpecification', minPrice: MIN_PRICE[k], priceCurrency: 'EUR' },
+    }),
   }));
   const jsonld = [
     {
