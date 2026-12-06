@@ -40,9 +40,12 @@ const css = fs.readFileSync(path.join(ROOT, 'src/styles.css'), 'utf8')
   .trim();
 
 const ORG_ID = `${SITE_URL}/#organization`;
-const AREA_SERVED = [
-  { '@type': 'City', name: 'Riga' },
+// Where the business works. The Latvian page also names Riga for local searches;
+// the English and Russian pages target Latvia and the rest of the EU (work is remote).
+const areaServed = (lang) => [
+  ...(lang === 'lv' ? [{ '@type': 'City', name: 'Riga' }] : []),
   { '@type': 'Country', name: 'Latvia' },
+  { '@type': 'AdministrativeArea', name: 'European Union' },
 ];
 
 const dir = (lang) => (lang === DEFAULT_LANG ? '' : lang + '/');
@@ -110,7 +113,7 @@ ${ogAlt}
       name: plain(t(k + '.title')),
       description: plain(t(k + '.text')),
       provider: { '@id': ORG_ID },
-      areaServed: AREA_SERVED,
+      areaServed: areaServed(lang),
     },
     ...(MIN_PRICE[k] && {
       priceCurrency: 'EUR',
@@ -130,7 +133,7 @@ ${ogAlt}
       priceRange: '€€',
       // Only the country is stated; add a street address here if the business gets one
       address: { '@type': 'PostalAddress', addressCountry: 'LV' },
-      areaServed: AREA_SERVED,
+      areaServed: areaServed(lang),
       availableLanguage: ['English', 'Russian', 'Latvian'],
       knowsAbout: ['Web development', 'Next.js', 'AdonisJS', 'PostgreSQL', 'Business process automation', 'Web performance optimization'],
       hasOfferCatalog: { '@type': 'OfferCatalog', name: plain(t('jsonld.service')), itemListElement: services },

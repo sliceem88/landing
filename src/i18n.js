@@ -151,8 +151,8 @@
     },
 
     en: {
-      'meta.title': 'Web Development in Riga, Latvia | AVerDem.Tech',
-      'meta.description': 'Websites from €350, online stores from €1500, business process automation from €1000. A family-run web development company in Riga. The first call is free.',
+      'meta.title': 'Web Development in Latvia and the EU | AVerDem.Tech',
+      'meta.description': 'Websites from €350, online stores from €1500, process automation from €1000. A family-run web studio in Latvia, working remotely across the EU. Free first call.',
       'skip': 'Skip to content',
       'aria.theme': 'Toggle color theme',
       'aria.menu': 'Open menu',
@@ -297,8 +297,8 @@
     },
 
     ru: {
-      'meta.title': 'Создание сайтов в Риге и Латвии | AVerDem.Tech',
-      'meta.description': 'Создание сайтов от 350 €, интернет-магазины от 1500 €, автоматизация бизнес-процессов от 1000 €. Семейная веб-студия в Риге. Первая консультация бесплатно.',
+      'meta.title': 'Создание сайтов в Латвии и ЕС | AVerDem.Tech',
+      'meta.description': 'Сайты от 350 €, интернет-магазины от 1500 €, автоматизация от 1000 €. Семейная веб-студия из Латвии, работаем удалённо по всему ЕС. Первая консультация бесплатно.',
       'skip': 'Перейти к содержанию',
       'aria.theme': 'Переключить тему',
       'aria.menu': 'Открыть меню',
