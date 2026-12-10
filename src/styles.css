@@ -202,15 +202,20 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 /* ---------- Header ---------- */
 .header {
   position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--header-h);
-  transition: background .25s ease, border-color .25s ease, backdrop-filter .25s ease;
+  transition: background .25s ease, border-color .25s ease;
   border-bottom: 1px solid transparent;
 }
-.header.is-scrolled {
+/* The blur lives on a pseudo-element: backdrop-filter on .header itself would make it
+   the containing block for the fixed mobile .nav and collapse the menu to the header's height. */
+.header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: color-mix(in srgb, var(--bg) 78%, transparent);
   backdrop-filter: saturate(160%) blur(14px);
   -webkit-backdrop-filter: saturate(160%) blur(14px);
-  border-bottom-color: var(--border);
+  opacity: 0; transition: opacity .25s ease;
 }
+.header.is-scrolled { border-bottom-color: var(--border); }
+.header.is-scrolled::before { opacity: 1; }
 .header__inner { height: 100%; display: flex; align-items: center; gap: 24px; }
 
 .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
